@@ -98,11 +98,10 @@ echo "  ✓ Installed to $INSTALL_DIR/$BIN_NAME"
 # ── Auto-add to PATH ──────────────────────────────────────────────────────────
 add_to_path() {
   local profile="$1"
+  # shellcheck disable=SC2016
   local line='export PATH="$HOME/.local/bin:$PATH"'
   if [ -f "$profile" ] && ! grep -q '.local/bin' "$profile" 2>/dev/null; then
-    echo "" >> "$profile"
-    echo "# ecip" >> "$profile"
-    echo "$line" >> "$profile"
+    { echo ""; echo "# ecip"; echo "$line"; } >> "$profile"
     echo "  ✓ Added \$HOME/.local/bin to PATH in $profile"
     echo "     Run: source $profile"
   fi
